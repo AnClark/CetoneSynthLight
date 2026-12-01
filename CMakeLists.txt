@@ -101,27 +101,7 @@ endif ()
 
 # Include factory presets converter utility if enabled
 if (CETONE_INCLUDE_FACTORY_PRESETS)
-    set (FACTORY_PRESET_DIR ${PROJECT_SOURCE_DIR}/presets/factory)
-    set (FACTORY_PRESET_HEADER_FILE ${PROJECT_BINARY_DIR}/factory_presets.h)
-
-    target_compile_definitions (${PROJECT_NAME}-ui PRIVATE INCLUDE_FACTORY_PRESETS)
-    target_include_directories (${PROJECT_NAME}-ui PRIVATE ${PROJECT_BINARY_DIR})  # Include directory for generated header
-
-    # Build utility to convert .clight preset files to C++ header with factory presets
-    add_subdirectory (utils)
-
-    # Generate factory presets header at build time
-    add_custom_command (
-        OUTPUT ${FACTORY_PRESET_HEADER_FILE}
-        COMMAND factory_patch_converter ${FACTORY_PRESET_DIR} ${FACTORY_PRESET_HEADER_FILE}
-        DEPENDS factory_patch_converter
-        WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
-        COMMENT "Generating factory presets header from .clight files..."
-    )
-    add_custom_target (generate_factory_presets ALL
-        DEPENDS ${FACTORY_PRESET_HEADER_FILE}
-    )
-    add_dependencies (${PROJECT_NAME}-ui generate_factory_presets)
+    include (cmake/FactoryPresets.cmake)
 endif ()
 
 # CPack stuff
