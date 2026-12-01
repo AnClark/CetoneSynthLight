@@ -43,14 +43,25 @@ target_compile_definitions (${PROJECT_NAME}-ui PRIVATE INCLUDE_FACTORY_PRESETS)
 target_include_directories (${PROJECT_NAME}-ui PRIVATE ${PROJECT_BINARY_DIR})  # Include directory for generated header
 
 # Generate factory presets header at build time
+#
+# Track the .clight files themselves, so that editing a preset re-runs the
+# converter.  CONFIGURE_DEPENDS makes the glob re-evaluate on every build,
+# so adding or removing a preset file also re-configures.
+#
+# NOTICE: Must add FACTORY_PRESET_FILES as dependency on BOTH add_custom_command()
+#         and add_custom_target() stages, otherwise the header will not be re-generated!
+file (GLOB FACTORY_PRESET_FILES CONFIGURE_DEPENDS "${FACTORY_PRESET_DIR}/*.clight")
+
 add_custom_command (
     OUTPUT ${FACTORY_PRESET_HEADER_FILE}
     COMMAND ${factory_patch_converter_PATH} ${FACTORY_PRESET_DIR} ${FACTORY_PRESET_HEADER_FILE}
     DEPENDS build_native_factory_patch_converter
+            ${FACTORY_PRESET_FILES}
     WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
     COMMENT "Generating factory presets header from .clight files..."
 )
 add_custom_target (generate_factory_presets ALL
     DEPENDS ${FACTORY_PRESET_HEADER_FILE}
+            ${FACTORY_PRESET_FILES}
 )
 add_dependencies (${PROJECT_NAME}-ui generate_factory_presets)
