@@ -6,13 +6,15 @@
 # Build:  cmake --build build --target factory_patch_converter
 # Usage:  factory_patch_converter <preset_dir> <output_header>
 # ---------------------------------------------------------------------------
+cmake_minimum_required (VERSION 3.20)
+
 add_executable (factory_patch_converter
     ./factory_patch_converter.cpp
 )
 
 target_include_directories (factory_patch_converter PRIVATE
-    ${PROJECT_SOURCE_DIR}/src/
-    ${PROJECT_SOURCE_DIR}/src/3rdparty/
+    ../src/
+    ../src/3rdparty/
 )
 
 set_target_properties (factory_patch_converter PROPERTIES
