@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.0.0",
+  "presetType": "singlePreset",
+  "name": "Electric Guitar",
+  "volume": 1.3,
+  "panning": 0.5,
+  "coarse": 0,
+  "fine": 0,
+  "cutoff": 0.5,
+  "resonance": 0.3,
+  "filterType": 1,
+  "filterMode": 0,
+  "portaMode": false,
+  "portaSpeed": 0.1,
+  "arpMode": -1,
+  "arpSpeed": 20,
+  "arpPoly": false,
+  "env1Attack": 0.005,
+  "env1Hold": 0.0,
+  "env1Decay": 0.6,
+  "env1Sustain": 0.6,
+  "env1Release": 0.2,
+  "env2Attack": 0.0,
+  "env2Hold": 0.0,
+  "env2Decay": 0.0,
+  "env2Sustain": 0.0,
+  "env2Release": 0.0,
+  "lfoSpeed": 0.05,
+  "lfoWave": 3,
+  "lfoPw": 32768,
+  "lfoTrigger": false,
+  "voices": [
+    {
+      "volume": 1.0,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.7,
+      "coarse": 0,
+      "fine": 6,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.4,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 1,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    }
+  ],
+  "modulations": [
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    }
+  ],
+  "envMod": 0.0,
+  "maxPolyphony": 4
+}

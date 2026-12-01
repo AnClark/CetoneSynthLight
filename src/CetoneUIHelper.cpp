@@ -396,9 +396,15 @@ bool CCetoneUI::_validatePresetAndBankState(const String& presetName, const Stri
         return true;
     }
 
-    // Factory bank: only "Init Patch" is valid
+    // Factory bank: valid if it matches any built-in factory preset
+    // ("Init Patch" plus the presets compiled in from presets/factory).
     if (bankName == FACTORY_BANK_NAME) {
-        return (presetName == DEFAULT_PRESET_NAME);
+        for (int i = 0; i < fPresetManager->getFactoryProgramCount(); i++) {
+            if (presetName == fPresetManager->getFactoryProgramName(i)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     std::vector<String> defaultBankPresets;

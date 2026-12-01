@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.0.0",
+  "presetType": "singlePreset",
+  "name": "Synth Brass",
+  "volume": 1.3,
+  "panning": 0.5,
+  "coarse": 0,
+  "fine": 0,
+  "cutoff": 0.45,
+  "resonance": 0.15,
+  "filterType": 4,
+  "filterMode": 0,
+  "portaMode": false,
+  "portaSpeed": 0.1,
+  "arpMode": -1,
+  "arpSpeed": 20,
+  "arpPoly": false,
+  "env1Attack": 0.06,
+  "env1Hold": 0.04,
+  "env1Decay": 0.5,
+  "env1Sustain": 0.7,
+  "env1Release": 0.35,
+  "env2Attack": 0.03,
+  "env2Hold": 0.0,
+  "env2Decay": 0.4,
+  "env2Sustain": 0.25,
+  "env2Release": 0.3,
+  "lfoSpeed": 5.0,
+  "lfoWave": 3,
+  "lfoPw": 32768,
+  "lfoTrigger": false,
+  "voices": [
+    {
+      "volume": 0.8,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.75,
+      "coarse": 0,
+      "fine": 8,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.75,
+      "coarse": 0,
+      "fine": -8,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    }
+  ],
+  "modulations": [
+    {
+      "source": 3,
+      "destination": 2,
+      "amount": 30.0,
+      "multiplicator": 100.0
+    },
+    {
+      "source": 4,
+      "destination": 4,
+      "amount": 1.0,
+      "multiplicator": 10.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    }
+  ],
+  "envMod": 0.0,
+  "maxPolyphony": 8
+}

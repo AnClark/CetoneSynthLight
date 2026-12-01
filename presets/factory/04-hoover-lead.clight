@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.0.0",
+  "presetType": "singlePreset",
+  "name": "Hoover Lead",
+  "volume": 1.4,
+  "panning": 0.5,
+  "coarse": 0,
+  "fine": 0,
+  "cutoff": 0.6,
+  "resonance": 0.4,
+  "filterType": 1,
+  "filterMode": 0,
+  "portaMode": false,
+  "portaSpeed": 0.1,
+  "arpMode": -1,
+  "arpSpeed": 20,
+  "arpPoly": false,
+  "env1Attack": 0.01,
+  "env1Hold": 0.1,
+  "env1Decay": 0.6,
+  "env1Sustain": 0.7,
+  "env1Release": 0.3,
+  "env2Attack": 0.02,
+  "env2Hold": 0.0,
+  "env2Decay": 0.5,
+  "env2Sustain": 0.3,
+  "env2Release": 0.3,
+  "lfoSpeed": 3.5,
+  "lfoWave": 2,
+  "lfoPw": 32768,
+  "lfoTrigger": false,
+  "voices": [
+    {
+      "volume": 1.0,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.7,
+      "coarse": 0,
+      "fine": 12,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.25,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 4,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    }
+  ],
+  "modulations": [
+    {
+      "source": 3,
+      "destination": 4,
+      "amount": 6.0,
+      "multiplicator": 100.0
+    },
+    {
+      "source": 4,
+      "destination": 2,
+      "amount": 8.0,
+      "multiplicator": 100.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    }
+  ],
+  "envMod": 0.0,
+  "maxPolyphony": 4
+}

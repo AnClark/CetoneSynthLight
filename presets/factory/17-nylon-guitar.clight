@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.0.0",
+  "presetType": "singlePreset",
+  "name": "Nylon Guitar",
+  "volume": 1.5,
+  "panning": 0.5,
+  "coarse": 0,
+  "fine": 0,
+  "cutoff": 0.55,
+  "resonance": 0.1,
+  "filterType": 4,
+  "filterMode": 0,
+  "portaMode": false,
+  "portaSpeed": 0.1,
+  "arpMode": -1,
+  "arpSpeed": 20,
+  "arpPoly": false,
+  "env1Attack": 0.008,
+  "env1Hold": 0.0,
+  "env1Decay": 0.9,
+  "env1Sustain": 0.0,
+  "env1Release": 0.25,
+  "env2Attack": 0.008,
+  "env2Hold": 0.0,
+  "env2Decay": 0.3,
+  "env2Sustain": 0.0,
+  "env2Release": 0.2,
+  "lfoSpeed": 0.05,
+  "lfoWave": 3,
+  "lfoPw": 32768,
+  "lfoTrigger": false,
+  "voices": [
+    {
+      "volume": 1.0,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 2,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.4,
+      "coarse": 0,
+      "fine": 4,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.3,
+      "coarse": 12,
+      "fine": 0,
+      "wave": 3,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    }
+  ],
+  "modulations": [
+    {
+      "source": 3,
+      "destination": 2,
+      "amount": 25.0,
+      "multiplicator": 100.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    }
+  ],
+  "envMod": 0.0,
+  "maxPolyphony": 8
+}

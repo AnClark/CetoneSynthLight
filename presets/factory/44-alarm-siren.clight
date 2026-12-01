@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.0.0",
+  "presetType": "singlePreset",
+  "name": "Alarm Siren",
+  "volume": 1.7,
+  "panning": 0.5,
+  "coarse": 0,
+  "fine": 0,
+  "cutoff": 0.6,
+  "resonance": 0.2,
+  "filterType": 4,
+  "filterMode": 0,
+  "portaMode": false,
+  "portaSpeed": 0.1,
+  "arpMode": -1,
+  "arpSpeed": 20,
+  "arpPoly": false,
+  "env1Attack": 0.02,
+  "env1Hold": 0.0,
+  "env1Decay": 0.5,
+  "env1Sustain": 0.9,
+  "env1Release": 0.3,
+  "env2Attack": 0.0,
+  "env2Hold": 0.0,
+  "env2Decay": 0.0,
+  "env2Sustain": 0.0,
+  "env2Release": 0.0,
+  "lfoSpeed": 0.9,
+  "lfoWave": 2,
+  "lfoPw": 32768,
+  "lfoTrigger": false,
+  "voices": [
+    {
+      "volume": 1.0,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 1,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.5,
+      "coarse": 12,
+      "fine": 0,
+      "wave": 1,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.0,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    }
+  ],
+  "modulations": [
+    {
+      "source": 4,
+      "destination": 4,
+      "amount": 18.0,
+      "multiplicator": 100.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    }
+  ],
+  "envMod": 0.0,
+  "maxPolyphony": 2
+}

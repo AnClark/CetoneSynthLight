@@ -1,0 +1,89 @@
+{
+  "formatVersion": "1.0.0",
+  "presetType": "singlePreset",
+  "name": "EDM Pluck",
+  "volume": 1.2,
+  "panning": 0.5,
+  "coarse": 0,
+  "fine": 0,
+  "cutoff": 0.12,
+  "resonance": 0.45,
+  "filterType": 2,
+  "filterMode": 0,
+  "portaMode": false,
+  "portaSpeed": 0.1,
+  "arpMode": -1,
+  "arpSpeed": 20,
+  "arpPoly": false,
+  "env1Attack": 0.005,
+  "env1Hold": 0.0,
+  "env1Decay": 0.25,
+  "env1Sustain": 0.0,
+  "env1Release": 0.12,
+  "env2Attack": 0.005,
+  "env2Hold": 0.0,
+  "env2Decay": 0.22,
+  "env2Sustain": 0.0,
+  "env2Release": 0.12,
+  "lfoSpeed": 0.05,
+  "lfoWave": 3,
+  "lfoPw": 32768,
+  "lfoTrigger": false,
+  "voices": [
+    {
+      "volume": 0.9,
+      "coarse": 0,
+      "fine": 0,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.8,
+      "coarse": 0,
+      "fine": 10,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    },
+    {
+      "volume": 0.8,
+      "coarse": 0,
+      "fine": -10,
+      "wave": 0,
+      "pw": 32768,
+      "ring": false,
+      "sync": false
+    }
+  ],
+  "modulations": [
+    {
+      "source": 3,
+      "destination": 2,
+      "amount": 75.0,
+      "multiplicator": 100.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    },
+    {
+      "source": 0,
+      "destination": 0,
+      "amount": 0.0,
+      "multiplicator": 1.0
+    }
+  ],
+  "envMod": 0.0,
+  "maxPolyphony": 8
+}
