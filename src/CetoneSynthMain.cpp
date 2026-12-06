@@ -273,7 +273,7 @@ void CCetoneSynth::SynthProcess(float **inputs, float **outputs, VstInt32 sample
 
 		// Process arpeggiator (mono mode only - shared across all voices)
 		int arpOffset = 0;  // Semitone offset from arpeggiator
-		bool monoArpActive = (this->ArpMode != -1) && !this->ArpPoly;
+		const bool monoArpActive = (this->ArpMode != -1) && !this->ArpPoly;
 		
 		if (monoArpActive)
 		{
@@ -299,7 +299,7 @@ void CCetoneSynth::SynthProcess(float **inputs, float **outputs, VstInt32 sample
 
 		// Determine which note to render in mono arpeggiator mode
 		int arpNote = this->CurrentNote;
-		bool monoArpNoteCheck = monoArpActive && (this->CurrentNote != -1);
+		const bool monoArpNoteCheck = monoArpActive && (this->CurrentNote != -1);
 
 		for (int v = 0; v < this->maxPolyphony; v++)
 		{
