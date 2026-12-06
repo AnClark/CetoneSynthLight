@@ -59,6 +59,7 @@ struct SynthProgram
 #ifdef ENABLE_POLYPHONY
 	bool			ArpPoly;		// Polyphonic arpeggiator (each voice has independent arp)
 #endif
+	bool			ArpReset;	// Reset arp position on each note-on (default)
 
 	// Portamento
 
@@ -180,6 +181,7 @@ enum PARAMETERS
 	pMaxPolyphony,	// Maximum number of polyphonic voices (1-16)
 	pArpPoly,		// Polyphonic arpeggiator mode (0=mono, 1=poly)
 #endif
+	pArpReset,		// Reset arp position on each note-on (true) vs continuous (false)
 
 	pParameters
 };

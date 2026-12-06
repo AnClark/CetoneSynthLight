@@ -156,6 +156,8 @@ static bool parsePresetFromJSON(const std::string& jsonText, SynthProgram& out)
     if (j.contains("arpPoly"))      out.ArpPoly      = j["arpPoly"];
     if (j.contains("maxPolyphony")) out.MaxPolyphony = j["maxPolyphony"];
 #endif
+    if (j.contains("arpReset"))     out.ArpReset     = j["arpReset"];
+    else                            out.ArpReset     = true;
 
     // Envelopes
     for (int i = 0; i < 2; i++) {
@@ -328,6 +330,7 @@ static std::string programInit(const SynthProgram& p, const std::string& indent)
 #ifdef ENABLE_POLYPHONY
     s << i2 << "/* ArpPoly    */ " << bl(p.ArpPoly) << ",\n";
 #endif
+    s << i2 << "/* ArpReset   */ " << bl(p.ArpReset) << ",\n";
 
     // Portamento
     s << i2 << "/* PortaMode  */ " << bl(p.PortaMode)    << ",\n";

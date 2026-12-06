@@ -51,6 +51,7 @@ void CCetoneSynth::initParameter(uint32_t index, Parameter& parameter)
 #ifdef ENABLE_POLYPHONY
     case pArpPoly:
 #endif
+    case pArpReset:
         parameter.hints |= kParameterIsBoolean;
         break;
     }

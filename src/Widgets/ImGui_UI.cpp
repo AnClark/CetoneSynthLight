@@ -393,6 +393,58 @@ void ImGuiUI::onImGuiDisplay()
     }
 
     //
+    // Arpeggiator Options button & popup window
+    //
+    if (ImGui::Begin("Arp Options Button Area", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoBackground))
+    {
+        constexpr ImVec2 buttonAreaPos = ImVec2(836, 217);
+        ImGui::SetWindowPos(buttonAreaPos);
+        ImGui::SetWindowSize(ImVec2(20, 20));
+
+        ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(255, 255, 255, 0)); // Transparent
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, IM_COL32(106, 150, 222, 64));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, IM_COL32(106, 150, 222, 127));
+        ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(124, 142, 180, 255));
+
+        if (ImGui::Button("▼"))
+        {
+            ImGui::OpenPopup("Arp Options Popup");
+        }
+
+        ImGui::PopStyleColor(4);
+
+        if (ImGui::BeginPopup("Arp Options Popup"))
+        {
+            constexpr ImVec2 popupWindowSize = ImVec2(240, 110);
+            ImGui::SetWindowSize(popupWindowSize);
+            ImGui::SetWindowPos(ImVec2(DISTRHO_UI_DEFAULT_WIDTH - popupWindowSize.x - 2,
+                buttonAreaPos.y + 27));
+
+            ImGui::SeparatorText("Arpeggio Options");
+
+            if (ImGui::Checkbox("Reset arpeggio position per note", &ui->fArpReset))
+            {
+                _triggerParamUpdate(pArpReset, ui->fArpReset ? 1.0f : 0.0f);
+            }
+
+            if (ImGui::Checkbox("Allow arpeggio in polyphony mode", &ui->fArpPoly))
+            {
+                _triggerParamUpdate(pArpPoly, ui->fArpPoly ? 1.0f : 0.0f);
+            }
+
+            ImGui::Spacing();
+
+            ImGui::SetCursorPosX(popupWindowSize.x - 50 - 10);
+            if (ImGui::Button("OK", ImVec2(50, 0)))
+                ImGui::CloseCurrentPopup();
+
+            ImGui::EndPopup();
+        }
+
+        ImGui::End();
+    }
+
+    //
     // Create modal popups
     //
 
