@@ -961,7 +961,13 @@ void CCetoneSynth::NoteOn(int note, int vel)
 	// Initialize arpeggiator for this voice (polyphonic mode)
 	if (this->ArpPoly && this->ArpMode != -1)
 	{
-		this->Voices[voiceIndex]->InitArpeggiator(this->ArpDelay);
+		this->Voices[voiceIndex]->InitArpeggiator(this->ArpDelay, this->ArpReset);
+	}
+	else if (!this->ArpPoly && this->ArpMode != -1 && this->ArpReset)
+	{
+		// Monophonic arpeggiator: restart the shared sequence on every note
+		this->ArpPos = 0;
+		this->ArpCounter = this->ArpDelay;
 	}
 
 	// Increment age for all other active voices (for voice stealing)
@@ -977,6 +983,13 @@ void CCetoneSynth::NoteOn(int note, int vel)
 	this->CurrentNote		= note;
 	this->CurrentVelocity	= vel;
 	this->VelocityModEnd	= (float)vel / 127.f;
+
+	// Restart the monophonic arpeggiator on every note (if configured)
+	if (this->ArpMode != -1 && this->ArpReset)
+	{
+		this->ArpPos = 0;
+		this->ArpCounter = this->ArpDelay;
+	}
 
 	if(this->VelocityModEnd != this->VelocityMod)
 	{
@@ -1054,6 +1067,10 @@ void CCetoneSynth::Panic()
 	this->DoPorta = false;
 	this->CurrentPitch = 0;
 	this->PortaPitch = 0;
+
+	// Reset arpeggiator position
+	this->ArpPos = 0;
+	this->ArpCounter = 0;
 }
 #endif
 

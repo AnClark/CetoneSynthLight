@@ -216,6 +216,7 @@ void CCetoneSynth::getParameterDisplay(VstInt32 index, char* text)
 #ifdef ENABLE_POLYPHONY
 	case pArpPoly:		bool2string(p->ArpPoly, text); break;
 #endif
+	case pArpReset:		bool2string(p->ArpReset, text); break;
 
 	case pOsc1Coarse:	int2string(p->Voice[0].Coarse, text, kVstMaxParamStrLen); break;
 	case pOsc2Coarse:	int2string(p->Voice[1].Coarse, text, kVstMaxParamStrLen); break;
@@ -337,6 +338,7 @@ void CCetoneSynth::getParameterName(VstInt32 index, char* text)
 #ifdef ENABLE_POLYPHONY
 	case pArpPoly:		vst_strncpy(text, "A.Poly", kVstMaxParamStrLen);	break;
 #endif
+	case pArpReset:		vst_strncpy(text, "A.Reset", kVstMaxParamStrLen);	break;
 
 	case pOsc1Coarse:	vst_strncpy(text, "Coarse 1", kVstMaxParamStrLen);	break;
 	case pOsc2Coarse:	vst_strncpy(text, "Coarse 2", kVstMaxParamStrLen);	break;
@@ -454,6 +456,7 @@ void CCetoneSynth::setParameter(VstInt32 index, float value)
 #ifdef ENABLE_POLYPHONY
 	case pArpPoly:		this->ArpPoly = p->ArpPoly = c_val2bool(value); break;
 #endif
+	case pArpReset:		this->ArpReset = p->ArpReset = c_val2bool(value); break;
 
 	case pOsc1Coarse:	this->Voice[0].Coarse = p->Voice[0].Coarse = c_val2coarse(value); break;
 	case pOsc2Coarse:	this->Voice[1].Coarse = p->Voice[1].Coarse = c_val2coarse(value); break;
@@ -568,6 +571,7 @@ float CCetoneSynth::getParameter(VstInt32 index) const
 #ifdef ENABLE_POLYPHONY
 	case pArpPoly:		ret = c_bool2val(p->ArpPoly); break;
 #endif
+	case pArpReset:		ret = c_bool2val(p->ArpReset); break;
 
 	case pOsc1Coarse:	ret = c_coarse2val(p->Voice[0].Coarse); break;
 	case pOsc2Coarse:	ret = c_coarse2val(p->Voice[1].Coarse); break;

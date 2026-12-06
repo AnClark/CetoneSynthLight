@@ -51,7 +51,7 @@ public:
 	void			Reset();
 
 	// Arpeggiator support (for polyphonic arp mode)
-	void			InitArpeggiator(int arpDelay);
+	void			InitArpeggiator(int arpDelay, bool resetPos);
 	int				GetArpOffset(int arpMode, const int arpTable[8][16]);
 	int				GetLastArpOffset() const { return lastArpOffset; }
 

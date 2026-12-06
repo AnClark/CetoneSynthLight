@@ -128,6 +128,7 @@ private:
     uint32_t fMaxPolyphony;
     bool fArpPoly;
 #endif
+    bool fArpReset;
 
     // -------------------------------------------------------------------
     // Helpers

@@ -246,6 +246,11 @@ void ImGuiUI::onImGuiDisplay()
         if (ImGui::MenuItem("Quint 2")) { _triggerParamUpdate(pArpMode, ui->_pi2f(7 + 1, ARP_MAX + 1)); }
         ImGui::Separator();
         if (ImGui::MenuItem("Off")) { _triggerParamUpdate(pArpMode, ui->_pi2f(-1 + 1, ARP_MAX + 1)); }
+        ImGui::Separator();
+        if (ImGui::MenuItem("Reset position per note", NULL, &ui->fArpReset))
+        {
+            _triggerParamUpdate(pArpReset, ui->fArpReset ? 1.0f : 0.0f);
+        }
         ImGui::EndPopup();
     }
 

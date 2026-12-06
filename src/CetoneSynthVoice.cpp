@@ -180,11 +180,21 @@ void CetoneSynthVoice::NoteOff()
 	this->Envs[1]->Gate(false);
 }
 
-void CetoneSynthVoice::InitArpeggiator(int delay)
+void CetoneSynthVoice::InitArpeggiator(int delay, bool resetPos)
 {
-	arpPos = 0;
-	arpCounter = delay;
 	arpDelay = delay;
+	if (resetPos)
+	{
+		arpPos = 0;
+		arpCounter = delay;
+	}
+	else
+	{
+		// Keep the current sequence position; only make sure a freshly
+		// allocated voice starts with a sane counter.
+		if (arpCounter <= 0)
+			arpCounter = delay;
+	}
 }
 
 int CetoneSynthVoice::GetArpOffset(int arpMode, const int arpTable[8][16])
