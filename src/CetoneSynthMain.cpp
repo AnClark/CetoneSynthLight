@@ -299,7 +299,6 @@ void CCetoneSynth::SynthProcess(float **inputs, float **outputs, VstInt32 sample
 
 		// Determine which note to render in mono arpeggiator mode
 		int arpNote = this->CurrentNote;
-		const bool monoArpNoteCheck = monoArpActive && (this->CurrentNote != -1);
 
 		for (int v = 0; v < this->maxPolyphony; v++)
 		{
