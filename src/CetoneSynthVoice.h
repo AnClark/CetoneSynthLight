@@ -53,6 +53,7 @@ public:
 	// Arpeggiator support (for polyphonic arp mode)
 	void			InitArpeggiator(int arpDelay);
 	int				GetArpOffset(int arpMode, const int arpTable[8][16]);
+	int				GetLastArpOffset() const { return lastArpOffset; }
 
 	// Filter management
 	void			UpdateFilter(float cutoff, float q, float mod);
@@ -106,4 +107,8 @@ private:
 	int					arpPos;
 	int					arpCounter;
 	int					arpDelay;
+
+	// Last arpeggio offset applied to this voice (keeps pitch
+	// continuity for release tails in monophonic arpeggiator mode)
+	int					lastArpOffset;
 };

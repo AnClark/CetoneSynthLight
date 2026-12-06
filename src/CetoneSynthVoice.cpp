@@ -92,6 +92,9 @@ void CetoneSynthVoice::Reset()
 	arpCounter = 0;
 	arpDelay = 0;
 
+	// Reset last applied arpeggio offset
+	lastArpOffset = 0;
+
 	for (int i = 0; i < 3; i++)
 		this->Oscs[i]->Reset();
 
@@ -229,6 +232,10 @@ float CetoneSynthVoice::Render(const SynthVoice voice[3], bool doPortamento, flo
 {
 	if (!isActive)
 		return 0.0f;
+
+	// Remember the arp offset this voice is sounding with (used to keep
+	// pitch continuity for release tails in monophonic arp mode)
+	this->lastArpOffset = arpOffset;
 
 	// Handle portamento (using fixed portaStep calculated in NoteOn)
 	if (doPorta && doPortamento)

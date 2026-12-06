@@ -315,11 +315,15 @@ void CCetoneSynth::SynthProcess(float **inputs, float **outputs, VstInt32 sample
 				}
 				else if (monoArpActive)
 				{
-					// Monophonic arpeggiator: only CurrentNote voice gets the offset
+					// Monophonic arpeggiator: only the CurrentNote voice follows
+					// the live arp sequence. Other voices (releasing leftovers)
+					// must still be rendered with their last offset so their
+					// envelopes fade out naturally. Skipping them here would
+					// hard-cut their output in a single sample (clicks/pops).
 					if (this->Voices[v]->GetNote() == arpNote)
 						voiceArpOffset = arpOffset;
 					else
-						continue;  // Skip other voices in mono arp mode
+						voiceArpOffset = this->Voices[v]->GetLastArpOffset();
 				}
 
 				float voiceOutput = this->Voices[v]->Render(
@@ -870,8 +874,53 @@ void CCetoneSynth::HandleMidi(int p0, int p1, int p2)
 void CCetoneSynth::NoteOn(int note, int vel)
 {
 #ifdef ENABLE_POLYPHONY
-	// Allocate a voice for this note
-	int voiceIndex = this->AllocateVoice(note);
+	// In monophonic arpeggiator mode, use strict monophonic allocation:
+	// reuse (retrigger) the sounding voice instead of allocating a new one.
+	// This mirrors the polyphony=1 behavior: the envelope retrigger continues
+	// from its current level and the oscillator phase stays continuous, so no
+	// amplitude step (click/pop) is produced. Other sounding voices are released
+	// gracefully instead of being hard-cut in the render loop.
+	int voiceIndex = -1;
+	const bool monoArpActive = (this->ArpMode != -1) && !this->ArpPoly;
+
+	if (monoArpActive)
+	{
+		// Prefer the voice that is already playing the current note
+		if (this->CurrentNote != -1)
+		{
+			int current = this->FindVoiceByNote(this->CurrentNote);
+			if (current >= 0 && current < this->maxPolyphony)
+				voiceIndex = current;
+		}
+
+		// Otherwise reuse any still-active voice (e.g. a releasing leftover)
+		if (voiceIndex < 0)
+		{
+			for (int i = 0; i < this->maxPolyphony; i++)
+			{
+				if (this->Voices[i]->IsActive())
+				{
+					voiceIndex = i;
+					break;
+				}
+			}
+		}
+
+		// Release any other sounding voices gracefully (natural release,
+		// never an abrupt cut)
+		if (voiceIndex >= 0)
+		{
+			for (int i = 0; i < this->maxPolyphony; i++)
+			{
+				if (i != voiceIndex && this->Voices[i]->IsActive())
+					this->Voices[i]->NoteOff();
+			}
+		}
+	}
+
+	if (voiceIndex < 0)
+		voiceIndex = this->AllocateVoice(note);
+
 	if (voiceIndex < 0)
 		return; // Failed to allocate (shouldn't happen)
 
