@@ -17,7 +17,7 @@
   "arpPoly": false,
   "env1Attack": 0.005,
   "env1Hold": 0.0,
-  "env1Decay": 0.08,
+  "env1Decay": 0.12,
   "env1Sustain": 0.0,
   "env1Release": 0.03,
   "env2Attack": 0.0,
