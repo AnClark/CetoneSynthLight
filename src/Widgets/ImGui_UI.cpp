@@ -397,7 +397,8 @@ void ImGuiUI::onImGuiDisplay()
     //
     if (ImGui::Begin("Arp Options Button Area", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoBackground))
     {
-        ImGui::SetWindowPos(ImVec2(836, 217));
+        constexpr ImVec2 buttonAreaPos = ImVec2(836, 217);
+        ImGui::SetWindowPos(buttonAreaPos);
         ImGui::SetWindowSize(ImVec2(20, 20));
 
         ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(255, 255, 255, 0)); // Transparent
@@ -414,6 +415,11 @@ void ImGuiUI::onImGuiDisplay()
 
         if (ImGui::BeginPopup("Arp Options Popup"))
         {
+            constexpr ImVec2 popupWindowSize = ImVec2(240, 110);
+            ImGui::SetWindowSize(popupWindowSize);
+            ImGui::SetWindowPos(ImVec2(DISTRHO_UI_DEFAULT_WIDTH - popupWindowSize.x - 2,
+                buttonAreaPos.y + 27));
+
             ImGui::SeparatorText("Arpeggio Options");
 
             if (ImGui::Checkbox("Reset arpeggio position per note", &ui->fArpReset))
@@ -428,7 +434,7 @@ void ImGuiUI::onImGuiDisplay()
 
             ImGui::Spacing();
 
-            ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 167.0f);
+            ImGui::SetCursorPosX(popupWindowSize.x - 50 - 10);
             if (ImGui::Button("OK", ImVec2(50, 0)))
                 ImGui::CloseCurrentPopup();
 
